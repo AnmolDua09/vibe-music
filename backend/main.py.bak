@@ -1,5 +1,6 @@
 import random
 import os
+import time
 import json
 import tempfile
 import numpy as np
@@ -86,24 +87,29 @@ def infer_vibe(transcript: str, features: dict) -> dict:
     # Swap this function's body later to use Ollama; nothing else changes.
     if len(transcript.split()) < 3:
         return fallback_vibe(features)
-    try:
-        resp = client.models.generate_content(
-            model=VIBE_MODEL,
-            contents=f"{SYSTEM_PROMPT}\n\nTranscript: {transcript}\nFeatures: {json.dumps(features)}",
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                temperature=0.2,
-            ),
-        )
-        vibe = json.loads(resp.text)
-        vibe["valence"] = float(np.clip(vibe["valence"], 0, 1))
-        vibe["energy"] = float(np.clip(vibe["energy"], 0, 1))
-        vibe["energy"] = round(0.5 * vibe["energy"] + 0.5 * acoustic_energy(features), 2)
-        vibe["source"] = "llm"
-        return vibe
-    except Exception as e:
-        print("LLM error:", e)
-        return fallback_vibe(features)
+    for attempt in range(2):
+        try:
+            resp = client.models.generate_content(
+                model=VIBE_MODEL,
+                contents=f"{SYSTEM_PROMPT}\n\nTranscript: {transcript}\nFeatures: {json.dumps(features)}",
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.2,
+                ),
+            )
+            if not resp.text:
+                print("LLM empty response:", resp.candidates and resp.candidates[0].finish_reason)
+                break
+            vibe = json.loads(resp.text)
+            vibe["valence"] = float(np.clip(vibe["valence"], 0, 1))
+            vibe["energy"] = float(np.clip(vibe["energy"], 0, 1))
+            vibe["energy"] = round(0.5 * vibe["energy"] + 0.5 * acoustic_energy(features), 2)
+            vibe["source"] = "llm"
+            return vibe
+        except Exception as e:
+            print(f"LLM error (attempt {attempt + 1}):", e)
+            time.sleep(1)
+    return fallback_vibe(features)
 
 
 @app.post("/analyze")

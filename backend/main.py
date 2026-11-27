@@ -1,14 +1,15 @@
-import random
 import os
-import time
 import json
+import time
+import random
 import tempfile
+from collections import deque
+from pathlib import Path
+
 import numpy as np
 import librosa
-from pathlib import Path
-from fastapi import Form
 from dotenv import load_dotenv
-from fastapi import FastAPI, UploadFile, File
+from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from faster_whisper import WhisperModel
 from faster_whisper.audio import decode_audio
@@ -26,6 +27,7 @@ app.add_middleware(
 )
 
 SR = 16000
+MIN_CLIP_S = 5
 # Copy the current Flash model name from AI Studio if this one errors.
 VIBE_MODEL = "gemini-2.5-flash"
 
@@ -35,6 +37,16 @@ client = genai.Client(
     http_options=types.HttpOptions(api_version="v1beta"),
 )
 SONGS = json.loads((Path(__file__).parent.parent / "songs.json").read_text())
+
+SYSTEM_PROMPT = """You infer the mood of a conversation for a music app.
+Input: a transcript plus acoustic features (loudness, pitch variation, speech rate).
+Output ONLY JSON: {"valence": 0-1, "energy": 0-1, "mood_tags": [2-4 lowercase words]}
+valence: 0 = angry/sad/tense, 0.5 = neutral or calm, 1 = joyful/excited. Calm is NOT low valence.
+energy: 0 = whispering/very calm, 1 = shouting/hyped.
+Loudness_mean guide: <0.02 quiet, ~0.05 normal, >0.1 loud. Trust the acoustics for energy."""
+
+# Recent loudness of real speech clips; adapts to your mic and room.
+loud_history = deque(maxlen=20)
 
 
 def pick_song(vibe: dict, exclude: set):
@@ -47,13 +59,6 @@ def pick_song(vibe: dict, exclude: set):
 
     pool = [s for s in SONGS if s["id"] not in exclude] or SONGS
     return random.choice(sorted(pool, key=score)[:3])
-
-SYSTEM_PROMPT = """You infer the mood of a conversation for a music app.
-Input: a transcript plus acoustic features (loudness, pitch variation, speech rate).
-Output ONLY JSON: {"valence": 0-1, "energy": 0-1, "mood_tags": [2-4 lowercase words]}
-valence: 0 = angry/sad/tense, 0.5 = neutral or calm, 1 = joyful/excited. Calm is NOT low valence.
-energy: 0 = whispering/very calm, 1 = shouting/hyped.
-Loudness_mean guide: <0.02 quiet, ~0.05 normal, >0.1 loud. Trust the acoustics for energy."""
 
 
 def extract_features(y: np.ndarray, text: str) -> dict:
@@ -71,15 +76,20 @@ def extract_features(y: np.ndarray, text: str) -> dict:
         "pitch_std_hz": round(float(np.std(f0)), 1) if len(f0) else 0.0,
         "speech_rate_wps": round(words / max(duration, 1), 2),
     }
+
+
 def acoustic_energy(features: dict) -> float:
-    return 0.6 * min(features["loudness_mean"] / 0.1, 1) \
-         + 0.4 * min(features["speech_rate_wps"] / 4, 1)
+    """0-1 energy from audio alone, relative to your recent baseline."""
+    base = float(np.median(loud_history)) if len(loud_history) >= 3 else 0.04
+    ratio = features["loudness_mean"] / max(base, 0.005)  # 1.0 = normal for you
+    loud = float(np.clip(ratio / 2, 0, 1))
+    rate = min(features["speech_rate_wps"] / 4, 1)
+    return 0.6 * loud + 0.4 * rate
+
 
 def fallback_vibe(features: dict) -> dict:
     """Used when there's no transcript or the LLM call fails."""
-    energy = 0.6 * min(features["loudness_mean"] / 0.1, 1) \
-           + 0.4 * min(features["speech_rate_wps"] / 4, 1)
-    return {"valence": 0.5, "energy": round(float(energy), 2),
+    return {"valence": 0.5, "energy": round(acoustic_energy(features), 2),
             "mood_tags": ["neutral"], "source": "fallback"}
 
 
@@ -123,7 +133,18 @@ def analyze(audio: UploadFile = File(...), exclude: str = Form("")):
         segments, _ = whisper.transcribe(y, vad_filter=True, language="en")
         text = " ".join(s.text.strip() for s in segments)
         features = extract_features(y, text)
+
+        # leftover partial window (e.g. right after pressing Stop): ignore
+        if features["duration_s"] < MIN_CLIP_S:
+            return {"transcript": text, "features": features,
+                    "vibe": fallback_vibe(features), "song": None}
+
         vibe = infer_vibe(text, features)
+
+        # update the loudness baseline only with clips that contain real speech
+        if len(text.split()) >= 3:
+            loud_history.append(features["loudness_mean"])
+
         skip = {int(i) for i in exclude.split(",") if i}
         # silence or LLM failure: don't suggest, so the current song keeps playing
         song = pick_song(vibe, skip) if vibe["source"] == "llm" else None
