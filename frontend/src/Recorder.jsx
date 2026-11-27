@@ -1,15 +1,26 @@
 import { useRef, useState } from "react";
 
-const WINDOW_MS = 30000; // 30s per window
+const WINDOW_MS = 15000;
+const API = "http://localhost:8000";
 
 export default function Recorder() {
   const [listening, setListening] = useState(false);
-  const [clips, setClips] = useState([]);
+  const [vibe, setVibe] = useState(null);
+  const [nowPlaying, setNowPlaying] = useState(null);
   const streamRef = useRef(null);
   const recRef = useRef(null);
   const activeRef = useRef(false);
+  const audioRef = useRef(null);
+  const nextSongRef = useRef(null);
+  const recentRef = useRef([]);
 
-  // New MediaRecorder per window so every blob is a complete, playable file
+  const play = (song) => {
+    recentRef.current = [...recentRef.current, song.id].slice(-5);
+    setNowPlaying(song);
+    audioRef.current.src = `/songs/${song.file}`;
+    audioRef.current.play().catch(console.error);
+  };
+
   const recordWindow = () =>
     new Promise((resolve) => {
       const rec = new MediaRecorder(streamRef.current);
@@ -24,11 +35,15 @@ export default function Recorder() {
   const send = async (blob) => {
     const fd = new FormData();
     fd.append("audio", blob, "clip.webm");
-    const res = await fetch("http://localhost:8000/analyze", {
-      method: "POST",
-      body: fd,
-    });
-    console.log("backend:", await res.json());
+    fd.append("exclude", recentRef.current.join(","));
+    const res = await fetch(`${API}/analyze`, { method: "POST", body: fd });
+    const data = await res.json();
+    console.log("backend:", data);
+    setVibe(data.vibe);
+    if (data.song) {
+      nextSongRef.current = data.song;
+      if (audioRef.current.paused) play(data.song); // nothing playing yet
+    }
   };
 
   const start = async () => {
@@ -38,7 +53,6 @@ export default function Recorder() {
     while (activeRef.current) {
       const blob = await recordWindow();
       if (blob.size === 0) break;
-      setClips((c) => [...c, URL.createObjectURL(blob)]);
       send(blob);
     }
   };
@@ -48,6 +62,7 @@ export default function Recorder() {
     setListening(false);
     recRef.current?.state !== "inactive" && recRef.current?.stop();
     streamRef.current?.getTracks().forEach((t) => t.stop());
+    audioRef.current.pause();
   };
 
   return (
@@ -56,9 +71,16 @@ export default function Recorder() {
         {listening ? "⏹ Stop" : "🎙 Start listening"}
       </button>
       {listening && <p>🔴 Listening...</p>}
-      {clips.map((src, i) => (
-        <audio key={i} src={src} controls style={{ display: "block", marginTop: 8 }} />
-      ))}
+      {vibe && (
+        <p>
+          Vibe: valence {vibe.valence}, energy {vibe.energy} ({vibe.mood_tags.join(", ")})
+        </p>
+      )}
+      {nowPlaying && <p>🎵 {nowPlaying.title} by {nowPlaying.artist}</p>}
+      <audio
+        ref={audioRef}
+        onEnded={() => nextSongRef.current && play(nextSongRef.current)}
+      />
     </div>
   );
 }

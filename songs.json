@@ -1,0 +1,12 @@
+[
+  {"id": 1,  "title": "Track 1",  "artist": "TBD", "file": "song1.mp3",  "valence": 0.8, "energy": 0.2, "tags": ["calm", "happy", "acoustic"]},
+  {"id": 2,  "title": "Track 2",  "artist": "TBD", "file": "song2.mp3",  "valence": 0.6, "energy": 0.3, "tags": ["relaxed", "chill", "warm"]},
+  {"id": 3,  "title": "Track 3",  "artist": "TBD", "file": "song3.mp3",  "valence": 0.5, "energy": 0.2, "tags": ["calm", "focused", "serene"]},
+  {"id": 4,  "title": "Track 4",  "artist": "TBD", "file": "song4.mp3",  "valence": 0.2, "energy": 0.2, "tags": ["sad", "reflective", "slow"]},
+  {"id": 5,  "title": "Track 5",  "artist": "TBD", "file": "song5.mp3",  "valence": 0.3, "energy": 0.4, "tags": ["nostalgic", "melancholy", "mellow"]},
+  {"id": 6,  "title": "Track 6",  "artist": "TBD", "file": "song6.mp3",  "valence": 0.7, "energy": 0.6, "tags": ["happy", "upbeat", "friendly"]},
+  {"id": 7,  "title": "Track 7",  "artist": "TBD", "file": "song7.mp3",  "valence": 0.9, "energy": 0.9, "tags": ["party", "enthusiastic", "hype"]},
+  {"id": 8,  "title": "Track 8",  "artist": "TBD", "file": "song8.mp3",  "valence": 0.8, "energy": 0.8, "tags": ["adventurous", "energetic", "joyful"]},
+  {"id": 9,  "title": "Track 9",  "artist": "TBD", "file": "song9.mp3",  "valence": 0.2, "energy": 0.8, "tags": ["tense", "intense", "angry"]},
+  {"id": 10, "title": "Track 10", "artist": "TBD", "file": "song10.mp3", "valence": 0.4, "energy": 0.7, "tags": ["driving", "dramatic", "focused"]}
+]
