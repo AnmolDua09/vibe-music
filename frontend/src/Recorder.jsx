@@ -9,6 +9,9 @@ export default function Recorder() {
   const [listening, setListening] = useState(false);
   const [vibe, setVibe] = useState(null);
   const [nowPlaying, setNowPlaying] = useState(null);
+  const [library, setLibrary] = useState([]);
+  const [progress, setProgress] = useState(0);
+  const [muted, setMuted] = useState(false);
   const streamRef = useRef(null);
   const recRef = useRef(null);
   const activeRef = useRef(false);
@@ -49,9 +52,11 @@ export default function Recorder() {
   useEffect(() => {
     decksRef.current = [new Audio(), new Audio()];
     decksRef.current.forEach((d, i) => {
-      // start the next song while the current one is ending
       d.ontimeupdate = () => {
-        if (i !== deckIdx.current || fadingRef.current || !nextSongRef.current) return;
+        if (i !== deckIdx.current) return;
+        if (d.duration) setProgress(d.currentTime / d.duration);
+        if (fadingRef.current || !nextSongRef.current) return;
+        // start the next song while the current one is ending
         if (d.duration && d.duration - d.currentTime < FADE_MS / 1000 + 0.5) {
           crossfadeTo(nextSongRef.current);
         }
@@ -63,6 +68,17 @@ export default function Recorder() {
       };
     });
     return () => decksRef.current.forEach((d) => d.pause());
+  }, []);
+
+  useEffect(() => {
+    decksRef.current.forEach((d) => (d.muted = muted));
+  }, [muted]);
+
+  useEffect(() => {
+    fetch(`${API}/songs`)
+      .then((r) => r.json())
+      .then(setLibrary)
+      .catch(() => {});
   }, []);
 
   const recordWindow = () =>
@@ -121,20 +137,89 @@ export default function Recorder() {
     nextSongRef.current = null;
     playingRef.current = false;
     lastVibeRef.current = null;
+    setVibe(null);
+    setNowPlaying(null);
+    setProgress(0);
   };
 
+  const hue = vibe ? 235 + 165 * vibe.valence : 235; // blue -> magenta -> amber
+  const energy = vibe ? vibe.energy : 0.3;
+  const moodText = vibe
+    ? vibe.mood_tags.join(", ")
+    : listening
+      ? "Listening"
+      : "Waiting for the room";
+
   return (
-    <div style={{ padding: 24 }}>
-      <button onClick={listening ? stop : start}>
-        {listening ? "⏹ Stop" : "🎙 Start listening"}
-      </button>
-      {listening && <p>🔴 Listening...</p>}
-      {vibe && (
-        <p>
-          Vibe: valence {vibe.valence}, energy {vibe.energy} ({vibe.mood_tags.join(", ")})
-        </p>
-      )}
-      {nowPlaying && <p>🎵 {nowPlaying.title} by {nowPlaying.artist}</p>}
-    </div>
+    <main
+      className="app"
+      style={{ "--hue": hue, "--pulse": `${(5 - 3.6 * energy).toFixed(2)}s` }}
+    >
+      <header className="top">
+        <span className="brand">Vibe Music</span>
+        <button className="chip" onClick={() => setMuted((m) => !m)} aria-pressed={muted}>
+          {muted ? "Unmute" : "Mute"}
+        </button>
+      </header>
+
+      <section className="stage">
+        <div
+          className="field"
+          role="img"
+          aria-label={vibe ? `Current mood: ${vibe.mood_tags.join(", ")}` : "Mood map, no reading yet"}
+        >
+          {library.map((s) => (
+            <i
+              key={s.id}
+              title={`${s.title} by ${s.artist}`}
+              className={`dot${nowPlaying?.id === s.id ? " on" : ""}`}
+              style={{ left: `${s.energy * 100}%`, top: `${(1 - s.valence) * 100}%` }}
+            />
+          ))}
+          {vibe && (
+            <div
+              className="orb"
+              style={{ left: `${vibe.energy * 100}%`, top: `${(1 - vibe.valence) * 100}%` }}
+            />
+          )}
+          <span className="axis n">Bright mood</span>
+          <span className="axis s">Low mood</span>
+          <span className="axis w">Calm</span>
+          <span className="axis e">Intense</span>
+        </div>
+
+        <div className="reading">
+          <p className="mood">{moodText}</p>
+          <p className="hint">
+            {listening
+              ? `The mood updates every ${WINDOW_MS / 1000} seconds. Recordings are deleted right away.`
+              : "Start listening and talk normally. The music follows the room."}
+          </p>
+          <button className="listen" onClick={listening ? stop : start} aria-pressed={listening}>
+            <span className="ring"><span className="core" /></span>
+            {listening ? "Stop listening" : "Start listening"}
+          </button>
+        </div>
+      </section>
+
+      <footer className="player">
+        {nowPlaying ? (
+          <>
+            <div>
+              <p className="title">{nowPlaying.title}</p>
+              <p className="meta">{nowPlaying.artist}</p>
+            </div>
+            {nowPlaying.license && (
+              <a className="meta" href={nowPlaying.license} target="_blank" rel="noreferrer">
+                Creative Commons license
+              </a>
+            )}
+          </>
+        ) : (
+          <p className="meta">Nothing playing yet</p>
+        )}
+        <div className="bar"><i style={{ width: `${progress * 100}%` }} /></div>
+      </footer>
+    </main>
   );
 }

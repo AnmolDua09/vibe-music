@@ -4,419 +4,712 @@
     "title": "Waves",
     "artist": "studyBreak",
     "file": "song1.mp3",
-    "valence": 0.6,
-    "energy": 0.2,
+    "valence": 0.79,
+    "energy": 0.4,
     "tags": [
+      "chill",
+      "happy",
+      "upbeat",
+      "joyful"
+    ],
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "prior_valence": 0.6,
+    "prior_energy": 0.2,
+    "base_tags": [
       "chill"
     ],
-    "license": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "tempo": 161
   },
   {
     "id": 2,
     "title": "Deep blue (2005)",
     "artist": "Antony Raijekov",
     "file": "song2.mp3",
-    "valence": 0.6,
-    "energy": 0.2,
+    "valence": 0.42,
+    "energy": 0.39,
     "tags": [
+      "chill",
+      "neutral",
+      "focused"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.6,
+    "prior_energy": 0.2,
+    "base_tags": [
       "chill"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "tempo": 129
   },
   {
     "id": 3,
     "title": "Emptiness",
     "artist": "Alexander Blu",
     "file": "song3.mp3",
-    "valence": 0.6,
-    "energy": 0.2,
+    "valence": 0.43,
+    "energy": 0.34,
     "tags": [
+      "chill",
+      "neutral",
+      "focused"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc/3.0/",
+    "prior_valence": 0.6,
+    "prior_energy": 0.2,
+    "base_tags": [
       "chill"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc/3.0/"
+    "tempo": 108
   },
   {
     "id": 4,
     "title": "Dj Rostej - Long Way",
     "artist": "Dj Rostej",
     "file": "song4.mp3",
-    "valence": 0.6,
-    "energy": 0.2,
+    "valence": 0.59,
+    "energy": 0.38,
     "tags": [
+      "chill",
+      "neutral",
+      "focused"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "prior_valence": 0.6,
+    "prior_energy": 0.2,
+    "base_tags": [
       "chill"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-sa/3.0/"
+    "tempo": 103
   },
   {
     "id": 5,
     "title": "One Bright Morning",
     "artist": "HiGhMaS",
     "file": "song5.mp3",
-    "valence": 0.6,
-    "energy": 0.2,
+    "valence": 0.49,
+    "energy": 0.45,
     "tags": [
       "chill"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/2.0/fr/"
+    "license": "http://creativecommons.org/licenses/by-nc-nd/2.0/fr/",
+    "prior_valence": 0.6,
+    "prior_energy": 0.2,
+    "base_tags": [
+      "chill"
+    ],
+    "tempo": 161
   },
   {
     "id": 6,
     "title": "We'll Light The Sky",
     "artist": "Lyonn",
     "file": "song6.mp3",
-    "valence": 0.5,
-    "energy": 0.15,
+    "valence": 0.51,
+    "energy": 0.3,
     "tags": [
+      "calm",
+      "slow",
+      "relaxed",
+      "neutral",
+      "focused"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nd/3.0/",
+    "prior_valence": 0.5,
+    "prior_energy": 0.15,
+    "base_tags": [
       "calm"
     ],
-    "license": "http://creativecommons.org/licenses/by-nd/3.0/"
+    "tempo": 129
   },
   {
     "id": 7,
     "title": "Horizons",
     "artist": "Train Room",
     "file": "song7.mp3",
-    "valence": 0.5,
-    "energy": 0.15,
+    "valence": 0.36,
+    "energy": 0.18,
     "tags": [
+      "calm",
+      "slow",
+      "relaxed"
+    ],
+    "license": "http://creativecommons.org/licenses/by/3.0/",
+    "prior_valence": 0.5,
+    "prior_energy": 0.15,
+    "base_tags": [
       "calm"
     ],
-    "license": "http://creativecommons.org/licenses/by/3.0/"
+    "tempo": 117
   },
   {
     "id": 8,
     "title": "Stories from Emona I",
     "artist": "Maya Filipi\u010d",
     "file": "song8.mp3",
-    "valence": 0.5,
-    "energy": 0.15,
+    "valence": 0.57,
+    "energy": 0.22,
     "tags": [
+      "calm",
+      "slow",
+      "relaxed",
+      "neutral",
+      "focused"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.5,
+    "prior_energy": 0.15,
+    "base_tags": [
       "calm"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "tempo": 172
   },
   {
     "id": 9,
     "title": "Beauty",
     "artist": "Tryad",
     "file": "song9.mp3",
-    "valence": 0.5,
-    "energy": 0.15,
+    "valence": 0.38,
+    "energy": 0.26,
     "tags": [
+      "calm",
+      "slow",
+      "relaxed"
+    ],
+    "license": "http://creativecommons.org/licenses/by-sa/2.5/",
+    "prior_valence": 0.5,
+    "prior_energy": 0.15,
+    "base_tags": [
       "calm"
     ],
-    "license": "http://creativecommons.org/licenses/by-sa/2.5/"
+    "tempo": 144
   },
   {
     "id": 10,
     "title": "rock'n'roll hall of fame",
     "artist": "pornophonique",
     "file": "song10.mp3",
-    "valence": 0.9,
-    "energy": 0.9,
+    "valence": 0.68,
+    "energy": 0.8,
     "tags": [
+      "party",
+      "energetic",
+      "intense",
+      "fast"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/2.0/de/",
+    "prior_valence": 0.9,
+    "prior_energy": 0.9,
+    "base_tags": [
       "party"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/2.0/de/"
+    "tempo": 129
   },
   {
     "id": 11,
     "title": "Dan Darnell - Right Now",
     "artist": "Dan Darnell",
     "file": "song11.mp3",
-    "valence": 0.9,
-    "energy": 0.9,
+    "valence": 0.64,
+    "energy": 0.69,
     "tags": [
       "party"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.9,
+    "prior_energy": 0.9,
+    "base_tags": [
+      "party"
+    ],
+    "tempo": 123
   },
   {
     "id": 12,
     "title": "Effects of Elevation",
     "artist": "Revolution Void",
     "file": "song12.mp3",
-    "valence": 0.9,
-    "energy": 0.9,
+    "valence": 0.81,
+    "energy": 0.74,
     "tags": [
+      "party",
+      "energetic",
+      "intense",
+      "fast",
+      "happy",
+      "upbeat",
+      "joyful"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.9,
+    "prior_energy": 0.9,
+    "base_tags": [
       "party"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "tempo": 129
   },
   {
     "id": 13,
     "title": "BASXHKZIR - I Need You Love",
     "artist": "BASXHKZIR",
     "file": "song13.mp3",
-    "valence": 0.9,
-    "energy": 0.9,
+    "valence": 0.7,
+    "energy": 0.78,
     "tags": [
+      "party",
+      "energetic",
+      "intense",
+      "fast",
+      "happy",
+      "upbeat",
+      "joyful"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.9,
+    "prior_energy": 0.9,
+    "base_tags": [
       "party"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "tempo": 123
   },
   {
     "id": 14,
     "title": "Wish You Were Here",
     "artist": "The.madpix.project",
     "file": "song14.mp3",
-    "valence": 0.7,
-    "energy": 0.9,
+    "valence": 0.49,
+    "energy": 0.84,
     "tags": [
+      "energetic",
+      "intense",
+      "fast"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "prior_valence": 0.7,
+    "prior_energy": 0.9,
+    "base_tags": [
       "energetic"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-sa/3.0/"
+    "tempo": 123
   },
   {
     "id": 15,
     "title": "Love Will Come Back Again",
     "artist": "Chaz Robinson",
     "file": "song15.mp3",
-    "valence": 0.7,
-    "energy": 0.9,
+    "valence": 0.52,
+    "energy": 0.6,
     "tags": [
       "energetic"
     ],
-    "license": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "prior_valence": 0.7,
+    "prior_energy": 0.9,
+    "base_tags": [
+      "energetic"
+    ],
+    "tempo": 70
   },
   {
     "id": 16,
     "title": "First",
     "artist": "JekK",
     "file": "song16.mp3",
-    "valence": 0.7,
-    "energy": 0.9,
+    "valence": 0.77,
+    "energy": 0.72,
     "tags": [
+      "energetic",
+      "intense",
+      "fast",
+      "happy",
+      "upbeat",
+      "joyful"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.7,
+    "prior_energy": 0.9,
+    "base_tags": [
       "energetic"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "tempo": 123
   },
   {
     "id": 17,
     "title": "Energy",
     "artist": "Pokki DJ",
     "file": "song17.mp3",
-    "valence": 0.7,
-    "energy": 0.9,
+    "valence": 0.56,
+    "energy": 0.86,
     "tags": [
+      "energetic",
+      "intense",
+      "fast"
+    ],
+    "license": "http://creativecommons.org/licenses/by/3.0/",
+    "prior_valence": 0.7,
+    "prior_energy": 0.9,
+    "base_tags": [
       "energetic"
     ],
-    "license": "http://creativecommons.org/licenses/by/3.0/"
+    "tempo": 129
   },
   {
     "id": 18,
     "title": "You and Me",
     "artist": "JekK",
     "file": "song18.mp3",
-    "valence": 0.7,
-    "energy": 0.9,
+    "valence": 0.71,
+    "energy": 0.74,
     "tags": [
+      "energetic",
+      "intense",
+      "fast",
+      "happy",
+      "upbeat",
+      "joyful"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.7,
+    "prior_energy": 0.9,
+    "base_tags": [
       "energetic"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "tempo": 123
   },
   {
     "id": 19,
     "title": "Do You Still Dream",
     "artist": "Explosive Ear Candy",
     "file": "song19.mp3",
-    "valence": 0.7,
-    "energy": 0.3,
+    "valence": 0.78,
+    "energy": 0.47,
     "tags": [
+      "romantic",
+      "happy",
+      "upbeat",
+      "joyful"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.7,
+    "prior_energy": 0.3,
+    "base_tags": [
       "romantic"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "tempo": 123
   },
   {
     "id": 20,
     "title": "Love is a Journey",
     "artist": "Robert Avellanet",
     "file": "song20.mp3",
-    "valence": 0.7,
-    "energy": 0.3,
+    "valence": 0.68,
+    "energy": 0.35,
     "tags": [
       "romantic"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-sa/3.0/"
+    "license": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "prior_valence": 0.7,
+    "prior_energy": 0.3,
+    "base_tags": [
+      "romantic"
+    ],
+    "tempo": 112
   },
   {
     "id": 21,
     "title": "Constellate",
     "artist": "Fleurie",
     "file": "song21.mp3",
-    "valence": 0.7,
-    "energy": 0.3,
+    "valence": 0.62,
+    "energy": 0.45,
     "tags": [
       "romantic"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.7,
+    "prior_energy": 0.3,
+    "base_tags": [
+      "romantic"
+    ],
+    "tempo": 99
   },
   {
     "id": 22,
     "title": "Tonight",
     "artist": "Olga Zhilkova",
     "file": "song22.mp3",
-    "valence": 0.7,
-    "energy": 0.3,
+    "valence": 0.67,
+    "energy": 0.34,
     "tags": [
       "romantic"
     ],
-    "license": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "prior_valence": 0.7,
+    "prior_energy": 0.3,
+    "base_tags": [
+      "romantic"
+    ],
+    "tempo": 83
   },
   {
     "id": 23,
     "title": "Take it",
     "artist": "Manhat10",
     "file": "song23.mp3",
-    "valence": 0.15,
-    "energy": 0.2,
+    "valence": 0.1,
+    "energy": 0.3,
     "tags": [
+      "sad",
+      "calm",
+      "slow",
+      "relaxed",
+      "dark",
+      "reflective"
+    ],
+    "license": "http://creativecommons.org/licenses/by/3.0/",
+    "prior_valence": 0.15,
+    "prior_energy": 0.2,
+    "base_tags": [
       "sad"
     ],
-    "license": "http://creativecommons.org/licenses/by/3.0/"
+    "tempo": 81
   },
   {
     "id": 24,
     "title": "See The Ghosts",
     "artist": "Stephane TV",
     "file": "song24.mp3",
-    "valence": 0.15,
-    "energy": 0.2,
+    "valence": 0.16,
+    "energy": 0.31,
     "tags": [
+      "sad",
+      "dark",
+      "reflective"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "prior_valence": 0.15,
+    "prior_energy": 0.2,
+    "base_tags": [
       "sad"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-sa/3.0/"
+    "tempo": 117
   },
   {
     "id": 25,
     "title": "Empty",
     "artist": "Tryad",
     "file": "song25.mp3",
-    "valence": 0.15,
-    "energy": 0.2,
+    "valence": 0.12,
+    "energy": 0.36,
     "tags": [
+      "sad",
+      "dark",
+      "reflective"
+    ],
+    "license": "http://creativecommons.org/licenses/by-sa/2.5/",
+    "prior_valence": 0.15,
+    "prior_energy": 0.2,
+    "base_tags": [
       "sad"
     ],
-    "license": "http://creativecommons.org/licenses/by-sa/2.5/"
+    "tempo": 86
   },
   {
     "id": 26,
     "title": "City",
     "artist": "WE ARE FM",
     "file": "song26.mp3",
-    "valence": 0.15,
-    "energy": 0.2,
+    "valence": 0.13,
+    "energy": 0.36,
     "tags": [
+      "sad",
+      "dark",
+      "reflective"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "prior_valence": 0.15,
+    "prior_energy": 0.2,
+    "base_tags": [
       "sad"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-sa/3.0/"
+    "tempo": 86
   },
   {
     "id": 27,
     "title": "Give Me a Change",
     "artist": "Marco Margna",
     "file": "song27.mp3",
-    "valence": 0.15,
-    "energy": 0.2,
+    "valence": 0.26,
+    "energy": 0.31,
     "tags": [
+      "sad",
+      "dark",
+      "reflective"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.15,
+    "prior_energy": 0.2,
+    "base_tags": [
       "sad"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "tempo": 117
   },
   {
     "id": 28,
     "title": "Day Free",
     "artist": "JekK",
     "file": "song28.mp3",
-    "valence": 0.25,
-    "energy": 0.25,
+    "valence": 0.29,
+    "energy": 0.21,
     "tags": [
+      "melancholic",
+      "calm",
+      "slow",
+      "relaxed",
+      "sad",
+      "dark",
+      "reflective"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.25,
+    "prior_energy": 0.25,
+    "base_tags": [
       "melancholic"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "tempo": 70
   },
   {
     "id": 29,
     "title": "Point of no return",
     "artist": "Roger Subirana Mata",
     "file": "song29.mp3",
-    "valence": 0.25,
-    "energy": 0.25,
+    "valence": 0.18,
+    "energy": 0.2,
     "tags": [
+      "melancholic",
+      "calm",
+      "slow",
+      "relaxed",
+      "sad",
+      "dark",
+      "reflective"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.25,
+    "prior_energy": 0.25,
+    "base_tags": [
       "melancholic"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "tempo": 112
   },
   {
     "id": 30,
     "title": "Two Kids",
     "artist": "THE DLX",
     "file": "song30.mp3",
-    "valence": 0.25,
-    "energy": 0.25,
+    "valence": 0.42,
+    "energy": 0.4,
     "tags": [
+      "melancholic",
+      "neutral",
+      "focused"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.25,
+    "prior_energy": 0.25,
+    "base_tags": [
       "melancholic"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "tempo": 99
   },
   {
     "id": 31,
     "title": "Have I Wasted",
     "artist": "Jonathan Dimmel",
     "file": "song31.mp3",
-    "valence": 0.25,
-    "energy": 0.25,
+    "valence": 0.31,
+    "energy": 0.36,
     "tags": [
       "melancholic"
     ],
-    "license": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "prior_valence": 0.25,
+    "prior_energy": 0.25,
+    "base_tags": [
+      "melancholic"
+    ],
+    "tempo": 129
   },
   {
     "id": 32,
     "title": "Moon & Sun - Salt & Indigo",
     "artist": "Moon & Sun",
     "file": "song32.mp3",
-    "valence": 0.15,
-    "energy": 0.7,
+    "valence": 0.38,
+    "energy": 0.58,
     "tags": [
       "dark"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-sa/3.0/"
+    "license": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "prior_valence": 0.15,
+    "prior_energy": 0.7,
+    "base_tags": [
+      "dark"
+    ],
+    "tempo": 123
   },
   {
     "id": 33,
     "title": "To Die For",
     "artist": "JARA",
     "file": "song33.mp3",
-    "valence": 0.15,
-    "energy": 0.7,
+    "valence": 0.32,
+    "energy": 0.77,
     "tags": [
+      "dark",
+      "energetic",
+      "intense",
+      "fast"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.15,
+    "prior_energy": 0.7,
+    "base_tags": [
       "dark"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "tempo": 129
   },
   {
     "id": 34,
     "title": "Hold Me Tonight",
     "artist": "JARA",
     "file": "song34.mp3",
-    "valence": 0.15,
-    "energy": 0.7,
+    "valence": 0.41,
+    "energy": 0.57,
     "tags": [
       "dark"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.15,
+    "prior_energy": 0.7,
+    "base_tags": [
+      "dark"
+    ],
+    "tempo": 92
   },
   {
     "id": 35,
     "title": "Like I Do",
     "artist": "I. D. F. X.",
     "file": "song35.mp3",
-    "valence": 0.15,
-    "energy": 0.7,
+    "valence": 0.39,
+    "energy": 0.56,
     "tags": [
       "dark"
     ],
-    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+    "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "prior_valence": 0.15,
+    "prior_energy": 0.7,
+    "base_tags": [
+      "dark"
+    ],
+    "tempo": 70
   }
 ]

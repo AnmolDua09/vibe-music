@@ -7,6 +7,7 @@ from collections import deque
 from pathlib import Path
 
 import numpy as np
+import requests
 import librosa
 from dotenv import load_dotenv
 from fastapi import FastAPI, UploadFile, File, Form
@@ -32,10 +33,14 @@ MIN_CLIP_S = 5
 VIBE_MODEL = "gemini-2.5-flash"
 
 whisper = WhisperModel("small", device="cpu", compute_type="int8")
-client = genai.Client(
-    api_key=os.environ["GEMINI_API_KEY"],
-    http_options=types.HttpOptions(api_version="v1beta"),
-)
+LLM_BACKEND = os.getenv("LLM_BACKEND", "gemini")  # "gemini" or "ollama"
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
+client = None
+if LLM_BACKEND == "gemini":
+    client = genai.Client(
+        api_key=os.environ["GEMINI_API_KEY"],
+        http_options=types.HttpOptions(api_version="v1beta"),
+    )
 SONGS = json.loads((Path(__file__).parent.parent / "songs.json").read_text())
 
 SYSTEM_PROMPT = """You infer the mood of a conversation for a music app.
@@ -93,24 +98,44 @@ def fallback_vibe(features: dict) -> dict:
             "mood_tags": ["neutral"], "source": "fallback"}
 
 
+def call_llm(transcript: str, features: dict) -> str:
+    prompt = f"{SYSTEM_PROMPT}\n\nTranscript: {transcript}\nFeatures: {json.dumps(features)}"
+    if LLM_BACKEND == "ollama":
+        r = requests.post(
+            "http://localhost:11434/api/chat",
+            json={
+                "model": OLLAMA_MODEL,
+                "stream": False,
+                "format": "json",
+                "options": {"temperature": 0.2},
+                "messages": [{"role": "user", "content": prompt}],
+            },
+            timeout=60,
+        )
+        r.raise_for_status()
+        return r.json()["message"]["content"]
+    resp = client.models.generate_content(
+        model=VIBE_MODEL,
+        contents=prompt,
+        config=types.GenerateContentConfig(
+            response_mime_type="application/json",
+            temperature=0.2,
+        ),
+    )
+    return resp.text
+
+
 def infer_vibe(transcript: str, features: dict) -> dict:
     # Swap this function's body later to use Ollama; nothing else changes.
     if len(transcript.split()) < 3:
         return fallback_vibe(features)
     for attempt in range(2):
         try:
-            resp = client.models.generate_content(
-                model=VIBE_MODEL,
-                contents=f"{SYSTEM_PROMPT}\n\nTranscript: {transcript}\nFeatures: {json.dumps(features)}",
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=0.2,
-                ),
-            )
-            if not resp.text:
-                print("LLM empty response:", resp.candidates and resp.candidates[0].finish_reason)
+            raw = call_llm(transcript, features)
+            if not raw:
+                print("LLM returned an empty response")
                 break
-            vibe = json.loads(resp.text)
+            vibe = json.loads(raw)
             vibe["valence"] = float(np.clip(vibe["valence"], 0, 1))
             vibe["energy"] = float(np.clip(vibe["energy"], 0, 1))
             vibe["energy"] = round(0.5 * vibe["energy"] + 0.5 * acoustic_energy(features), 2)
@@ -151,3 +176,8 @@ def analyze(audio: UploadFile = File(...), exclude: str = Form("")):
         return {"transcript": text, "features": features, "vibe": vibe, "song": song}
     finally:
         os.remove(path)  # privacy: never keep recordings
+
+
+@app.get("/songs")
+def list_songs():
+    return SONGS
