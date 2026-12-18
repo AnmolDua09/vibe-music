@@ -6,3 +6,4 @@ frontend/public/songs/*.mp3
 .DS_Store
 *.bak
 *.pre-analysis
+.claude/
